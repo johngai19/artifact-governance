@@ -1,0 +1,19 @@
+services:
+  artifactory:
+    image: releases-docker.jfrog.io/jfrog/artifactory-jcr:7.173.27
+    container_name: artifactory
+    ports:
+      - "8081:8081"
+      - "8082:8082"
+    volumes:
+      - artifactory-data:/var/opt/jfrog/artifactory
+    environment:
+      - JF_SHARED_NODE_ID=artifactory-01
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8082/artifactory/api/system/ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+volumes:
+  artifactory-data:
