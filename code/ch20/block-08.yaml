@@ -1,0 +1,34 @@
+# .gitlab-ci.yml 发布 Maven 包
+stages:
+  - test
+  - publish
+test:
+  stage: test
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - mvn --batch-mode test
+publish-maven:
+  stage: publish
+  image: maven:3.9-eclipse-temurin-21
+  rules:
+    - if: $CI_COMMIT_TAG
+  script:
+    - |
+      cat > settings.xml <<'EOF'
+      <settings>
+        <servers>
+          <server>
+            <id>gitlab-maven</id>
+            <configuration>
+              <httpHeaders>
+                <property>
+                  <name>Job-Token</name>
+                  <value>${CI_JOB_TOKEN}</value>
+                </property>
+              </httpHeaders>
+            </configuration>
+          </server>
+        </servers>
+      </settings>
+      EOF
+    - mvn --batch-mode -s settings.xml deploy
