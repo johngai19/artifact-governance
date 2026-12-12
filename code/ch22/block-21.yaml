@@ -1,0 +1,37 @@
+stages:
+  - build
+  - test
+  - publish
+  - gate
+  - promote
+
+publish:npm:
+  stage: publish
+  image: node:24
+  script:
+    - echo "//${CI_NPM_REGISTRY}/:_authToken=${NPM_TOKEN}" > .npmrc
+    - echo "registry=https://${CI_NPM_REGISTRY}/" >> .npmrc
+    - npm ci --ignore-scripts
+    - npm publish
+  only:
+    - tags
+  variables:
+    CI_NPM_REGISTRY: repo.hengxin.example/artifactory/api/npm/npm-local
+
+gate:security:
+  stage: gate
+  image: python:3.12
+  script:
+    - python3 ci/check_gate.py --artifact "${CI_PROJECT_NAME}:${CI_COMMIT_TAG}"
+  needs:
+    - publish:npm
+
+promote:staging:
+  stage: promote
+  image: curlimages/curl:8.23.0
+  script:
+    - curl -sf -u "${ARTIFACTORY_USER}:${ARTIFACTORY_TOKEN}" -X POST
+      "https://repo.hengxin.example/artifactory/api/build/promote/${CI_PROJECT_NAME}/${CI_PIPELINE_ID}"
+  needs:
+    - gate:security
+  when: manual
