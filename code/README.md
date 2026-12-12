@@ -14,9 +14,9 @@
 
 - 书中出现的服务地址一律使用示例域名（如 `harbor.hengxin.example`），请替换为自己的实际地址后再运行。
 - 凭据一律从环境变量读取，不写进代码与配置文件；示例中的 `change-me` 占位密码请在部署时替换为强密码。
-- Python 脚本需要 Python 3.10 以上版本；Shell 脚本在 Linux/macOS 的 Bash 环境运行。
+- Python 脚本需要 Python 3.12 以上版本；Shell 脚本在 Linux/macOS 的 Bash 环境运行。
 - 每个脚本的用途见所在章节正文；脚本开头的注释说明输入与输出。
 
 ## 版本口径
 
-本书版本口径以 2026 年 12 月 10 日官方文档为准：Artifactory 7.x、Nexus Repository 3.x（JDK 17 及以上）、Harbor 2.x、SLSA 1.2、CycloneDX 1.7、SPDX 3.0.x、OCI Image 与 Distribution 规范 v1.1。读者操作时以所用版本的官方文档为准。
+本书版本口径以 2026 年 12 月 12 日官方文档为准：Artifactory 7.x、Nexus Repository 3.x（Java 21 及以上，3.99 起要求 Java 25）、Harbor 2.x、SLSA 1.2、CycloneDX 1.7、SPDX 3.0.x、OCI Image 与 Distribution 规范 v1.1。读者操作时以所用版本的官方文档为准。
